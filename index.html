@@ -7,7 +7,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#202428">
+<meta name="theme-color" content="#1B1F24">
+<meta name="description" content="Every county. Every game. Scores, rankings and stats for every Iowa high school boys basketball team.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Iowa 99">
@@ -24,46 +25,77 @@ const FILES = ['rosters.json', 'stats.json', 'articles.json', 'players.json'];
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#131a26;--muted:#5b6678;--line:#dde2ea;--accent:#C2410C;--accent-soft:#FFF1E6;--bg:#f4f6f9;--band:#202428;--orange:#F47C2B;--bad:#b42318;--ok:#067647;
+:root{--bg:#ECEDEF;--card:#F7F7F6;--ink:#1E232A;--muted:#5A6371;--line:#D3D6DA;--field:#fff;--btn:#1B1F24;--btn-ink:#fff;--band:#1B1F24;--orange:#F47C2B;--bad:#b42318;--ok:#067647;--soft:#E4E6E9;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#131518;--card:#1C1F23;--ink:#E7EBF2;--muted:#A3ABB7;--line:#30353B;--field:#15181B;--btn:#F2F3F5;--btn-ink:#131518;--soft:#262A2F;--bad:#F97066;--ok:#47CD89}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font:15px/1.5 var(--body);color:var(--ink);background:var(--bg)}
-.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.brand{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,#2c3137 0%,var(--band) 60%);color:#eef2f8;padding:56px 56px 40px;display:flex;flex-direction:column;justify-content:space-between}
-.brand svg.court{position:absolute;right:-120px;bottom:-140px;width:560px;opacity:.13;pointer-events:none}
-.logo{display:flex;align-items:center;gap:12px}
-.ball{width:44px;height:44px;flex:none}
-.brand h1{font-family:var(--display);font-weight:700;font-size:3.1rem;line-height:.95;margin:28px 0 12px;letter-spacing:.01em}
-.brand h1 span{color:var(--orange)}
-.brand .lead{font-size:1.05rem;color:#c3ccda;max-width:30em;margin:0 0 28px}
-.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:30em}
-.feat li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;color:#dbe2ec}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.brand{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,#2c3137 0%,var(--band) 62%);color:#eef2f8;padding:52px 56px 36px;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--orange)}
+.brand svg.court{position:absolute;right:-120px;bottom:-140px;width:560px;opacity:.10;pointer-events:none}
+.logo{display:flex;align-items:center;gap:14px}
+.mark{width:70px;height:48px;flex:none}
+.word{display:flex;flex-direction:column;line-height:1}
+.word .w1{font:700 13px var(--body);letter-spacing:.28em;color:var(--orange);margin:0 0 4px 2px}
+.word .w2{font:700 34px/0.95 var(--display);letter-spacing:.02em;color:#fff}
+.slogan{font:700 2.9rem/1 var(--display);margin:34px 0 12px;letter-spacing:.01em;color:#fff}
+.slogan span{color:var(--orange)}
+.lead{font-size:1.05rem;color:#c3ccda;max-width:31em;margin:0 0 26px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:31em}
+.feat li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;color:#d5dce6}
 .feat b{color:#fff;display:block}
-.feat i{font-style:normal;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:15px}
-.brand .foot{font-size:12.5px;color:#8b97aa;margin-top:36px}
-.panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}
-.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 40px rgba(19,26,38,.08)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:22px}
-.tabs button{border:0;background:none;padding:9px;border-radius:7px;font:600 14px var(--body);color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-h2{font-family:var(--display);font-size:1.7rem;margin:0 0 4px;font-weight:700}
-.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
-input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.pw{position:relative}.pw input{padding-right:64px}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent);font:600 12.5px var(--body);cursor:pointer;padding:6px}
-.primary{margin-top:20px;width:100%;padding:12px;border:0;border-radius:9px;background:var(--accent);color:#fff;font:600 15px var(--body);cursor:pointer}
+.feat i{font-style:normal;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:15px}
+.brand .foot{font-size:12.5px;color:#8b97aa;margin-top:34px}
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;gap:18px}
+.card{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:10px;border-radius:7px;font:600 14px var(--body);color:var(--muted);cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+h2{font:700 1.8rem/1.1 var(--display);margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:var(--field);color:var(--ink)}
+input:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+.pw{position:relative}.pw input{padding-right:66px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:600 12.5px var(--body);cursor:pointer;padding:8px}
+.primary{margin-top:20px;width:100%;padding:13px;border:0;border-radius:9px;background:var(--btn);color:var(--btn-ink);font:600 15.5px var(--body);cursor:pointer;min-height:48px}
+.primary:hover{filter:brightness(1.15)}
 .primary[disabled]{opacity:.6;cursor:wait}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.link{background:none;border:0;color:var(--accent);padding:0;font:500 14px var(--body);cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--ink);padding:4px 0;font:500 14px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.link:hover{text-decoration-color:var(--orange)}
+.switch{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+.switch .link{font-weight:700;margin-left:4px}
 .msg{margin-top:14px;font-size:14px;min-height:1.2em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
-.fine{color:var(--muted);font-size:12.5px;margin-top:18px}
-.spin{width:28px;height:28px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:s 0.8s linear infinite;margin:6px 0 10px}
+.trust{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:12.5px;margin:14px 0 0}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+.perks{display:none}
+.legal{font-size:12.5px;color:var(--muted);text-align:center;max-width:410px;line-height:1.5}
+.legal .link{font-size:12.5px;color:var(--muted)}
+.spin{width:28px;height:28px;border:3px solid var(--soft);border-top-color:var(--orange);border-radius:50%;animation:s .8s linear infinite;margin:6px 0 10px}
 @keyframes s{to{transform:rotate(360deg)}}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .in{padding:22px 24px;max-height:75vh;overflow:auto}
+dialog h3{font:700 1.4rem var(--display);margin:6px 0 8px}
+dialog a{color:var(--ink);text-underline-offset:3px}dialog a:focus{outline:none}
+dialog ul{padding-left:18px;margin:0 0 10px}dialog li{margin:6px 0;font-size:14px}
+dialog .close{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:12px 24px;border-top:1px solid var(--line);background:var(--card)}
+dialog .close button{border:0;border-radius:8px;background:var(--btn);color:var(--btn-ink);font:600 14px var(--body);padding:10px 18px;cursor:pointer}
 [hidden]{display:none!important}
-@media (max-width:860px){.wrap{grid-template-columns:1fr}.brand{padding:32px 24px 28px}.brand h1{font-size:2.4rem;margin-top:18px}.feat{display:none}.brand .foot{display:none}.brand .lead{margin-bottom:0}.panel{padding:24px 16px 40px;align-items:flex-start}}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  .brand{padding:26px 22px 22px}
+  .word .w2{font-size:28px}.mark{width:58px;height:40px}
+  .slogan{font-size:2.1rem;margin:20px 0 8px}
+  .lead{font-size:.98rem;margin:0}
+  .feat,.brand .foot{display:none}
+  .perks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .perks li{font-size:12.5px;color:#dbe2ec;background:rgba(255,255,255,.08);border-radius:999px;padding:5px 10px}
+  .panel{padding:20px 14px 36px;justify-content:flex-start}
+  .card{padding:22px 18px}
+}
 </style>
 </head>
 <body>
@@ -71,14 +103,15 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:tran
   <section class="brand">
     <svg class="court" viewBox="0 0 500 500" fill="none" stroke="#fff" stroke-width="6" aria-hidden="true"><rect x="10" y="10" width="480" height="480"/><circle cx="250" cy="250" r="70"/><line x1="10" y1="250" x2="490" y2="250"/><rect x="170" y="10" width="160" height="150"/><circle cx="250" cy="160" r="60"/><path d="M60 10v60a190 190 0 0 0 380 0V10"/></svg>
     <div>
-      <div class="logo"><svg class="ball" viewBox="-6 -4 208 142" aria-hidden="true" style="width:64px;height:44px"><path d="M6.8 5.0L162.5 5.0L161.9 11.0L167.3 14.6L164.0 23.0L167.0 31.0L169.6 35.0L177.4 39.8L179.7 45.0L186.3 53.0L193.7 61.0L194.0 68.2L193.1 73.0L188.7 80.2L181.5 84.6L172.6 87.0L167.5 89.0L166.1 95.0L170.5 102.2L166.1 112.6L163.1 117.0L159.2 120.2L156.6 130.0L152.1 127.0L147.3 120.6L27.3 121.8L25.2 113.8L24.6 103.0L24.3 94.6L22.5 85.0L18.3 73.4L16.6 63.8L10.0 55.0L8.5 45.4L6.2 40.2L2.0 33.8L4.4 27.0L7.1 21.0L3.2 13.0Z" fill="none" stroke="#F47C2B" stroke-width="11" stroke-linejoin="round"/><circle cx="98" cy="72" r="30" fill="#F47C2B" stroke="#1B1F24" stroke-width="5"/><path d="M98 42V102M68 72H128M78 50C90 60 90 84 78 94M118 50C106 60 106 84 118 94" stroke="#1B1F24" stroke-width="5" fill="none"/></svg><span style="font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#aab5c6">Free fan site</span></div>
-      <h1>Iowa <span>99 Sports</span></h1>
-      <p class="lead">Rankings, stats, scouting and postseason odds for every Iowa boys basketball team.</p>
+      <div class="logo"><svg class="mark" viewBox="-6 -4 208 142" aria-hidden="true"><path d="M6.8 5.0L162.5 5.0L161.9 11.0L167.3 14.6L164.0 23.0L167.0 31.0L169.6 35.0L177.4 39.8L179.7 45.0L186.3 53.0L193.7 61.0L194.0 68.2L193.1 73.0L188.7 80.2L181.5 84.6L172.6 87.0L167.5 89.0L166.1 95.0L170.5 102.2L166.1 112.6L163.1 117.0L159.2 120.2L156.6 130.0L152.1 127.0L147.3 120.6L27.3 121.8L25.2 113.8L24.6 103.0L24.3 94.6L22.5 85.0L18.3 73.4L16.6 63.8L10.0 55.0L8.5 45.4L6.2 40.2L2.0 33.8L4.4 27.0L7.1 21.0L3.2 13.0Z" fill="none" stroke="#F47C2B" stroke-width="11" stroke-linejoin="round"/><circle cx="98" cy="72" r="30" fill="#F47C2B" stroke="#1B1F24" stroke-width="5"/><path d="M98 42V102M68 72H128M78 50C90 60 90 84 78 94M118 50C106 60 106 84 118 94" stroke="#1B1F24" stroke-width="5" fill="none"/></svg><div class="word" aria-label="Iowa 99 Sports"><span class="w1">IOWA</span><span class="w2">99 SPORTS</span></div></div>
+      <h1 class="slogan">Every county.<br><span>Every game.</span></h1>
+      <p class="lead">Scores, box scores, rankings and stats for every Iowa high school boys basketball team, updated twice a day. Free for every fan.</p>
+      <ul class="perks" aria-label="What you get"><li>🏀 Every score, twice a day</li><li>📈 Rankings for all 4 classes</li><li>⭐ Your team's page</li></ul>
       <ul class="feat">
-        <li><i>📊</i><div><b>Power rankings for all 4 classes</b>Updated twice a day from official scores, with state-tournament odds.</div></li>
-        <li><i>🏀</i><div><b>Box scores and player stats</b>Every game's official Bound box score, plus an MVP race.</div></li>
-        <li><i>📋</i><div><b>Scouting reports</b>Top players and tendencies for any opponent on your schedule.</div></li>
-        <li><i>📰</i><div><b>Area recaps</b>How your conference and nearby schools did, with local stories.</div></li>
+        <li><i>🏀</i><div><b>Every score and box score</b>All 351 teams, with game pages, top performers and series history.</div></li>
+        <li><i>📈</i><div><b>Rankings for all 4 classes</b>Power ratings, weekly recaps and state tournament chances.</div></li>
+        <li><i>⭐</i><div><b>Your team, front and center</b>Pick your school once: next game, record, rank, leaders and local stories.</div></li>
+        <li><i>🏆</i><div><b>Stats and award races</b>Player and team leaders, MVP race, all-conference and all-state picks.</div></li>
       </ul>
     </div>
     <div class="foot">Scores from BC Moore Rankings and Bound. Not affiliated with the IHSAA.</div>
@@ -92,32 +125,34 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:tran
       </div>
 
       <div id="signin">
-        <h2>Welcome back</h2><p class="sub">Sign in to see today's rankings.</p>
+        <h2>Welcome back</h2><p class="sub">Sign in to see today's scores and rankings.</p>
         <form id="fIn">
-          <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+          <label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" required>
           <label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="pw">Show</button></div>
           <button class="primary" id="bIn" type="submit">Sign in</button>
         </form>
         <div class="row"><button class="link" id="bForgot" type="button">Forgot your password?</button></div>
         <div class="msg" id="mIn" role="status"></div>
+        <p class="switch">New here?<button class="link" type="button" data-go="signup">Create a free account</button></p>
       </div>
 
       <div id="signup" hidden>
-        <h2>Create your account</h2><p class="sub">It takes less than a minute.</p>
+        <h2>Create your free account</h2><p class="sub">Takes about 30 seconds.</p>
         <form id="fUp">
-          <label for="nm">Name</label><input id="nm" type="text" autocomplete="name" required>
-          <label for="em3">Email</label><input id="em3" type="email" autocomplete="email" required>
+          <label for="nm">First name</label><input id="nm" type="text" autocomplete="given-name" required>
+          <label for="em3">Email</label><input id="em3" type="email" autocomplete="email" inputmode="email" required>
           <label for="pw3">Password <span style="font-weight:400;color:var(--muted)">(at least 8 characters)</span></label><div class="pw"><input id="pw3" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="pw3">Show</button></div>
           <button class="primary" id="bUp" type="submit">Create account</button>
         </form>
         <div class="msg" id="mUp" role="status"></div>
-        <p class="fine">We only use your email to sign you in and reset your password.</p>
+        <div class="trust"><span>Free</span><span>No ads</span><span>We never share your email</span></div>
+        <p class="switch">Already have an account?<button class="link" type="button" data-go="signin">Sign in</button></p>
       </div>
 
       <div id="reset" hidden>
         <h2>Reset your password</h2><p class="sub">We'll email you a link to choose a new one.</p>
         <form id="fReset">
-          <label for="em2">Email</label><input id="em2" type="email" autocomplete="username" required>
+          <label for="em2">Email</label><input id="em2" type="email" autocomplete="username" inputmode="email" required>
           <button class="primary" type="submit">Email me a reset link</button>
         </form>
         <div class="row"><button class="link" id="bBack" type="button">← Back to sign in</button></div>
@@ -134,10 +169,25 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:tran
         <div class="msg" id="mSet" role="status"></div>
       </div>
 
-      <div id="loading" hidden><div class="spin"></div><h2>Loading…</h2><div class="msg ok" id="mLoad">Getting the latest rankings and stats…</div></div>
+      <div id="loading" hidden><div class="spin"></div><h2>Loading…</h2><div class="msg ok" id="mLoad">Getting the latest scores and rankings…</div></div>
     </div>
+    <p class="legal">Free fan site for entertainment and personal use. Not affiliated with the IHSAA, Varsity Bound or Hudl.<br><button class="link" type="button" data-legal="1">Privacy</button> · <button class="link" type="button" data-legal="1">Terms</button> · <a class="link" href="mailto:iowa99sports@gmail.com">Contact</a></p>
   </section>
 </div>
+
+<dialog id="legal"><div class="in">
+  <h3>Privacy</h3><ul>
+    <li><b>What we keep about you:</b> the email address and first name on your account. Your favorite team and settings stay on your own device.</li>
+    <li><b>Page visits:</b> we count which pages get opened (the page name only) so we know what to improve. Visit counts don't include your name or email.</li>
+    <li><b>The site is free.</b> We never sell or share your information, and we don't show ads.</li>
+    <li>To close your account and delete your email, write to <a href="mailto:iowa99sports@gmail.com">iowa99sports@gmail.com</a>.</li></ul>
+  <h3>Terms of use</h3><ul>
+    <li><b>For entertainment and personal use only, not for commercial use.</b> Please don't resell or republish anything here for business purposes.</li>
+    <li>Ratings, rankings and projections are our own estimates from game results. They are opinions, not official IHSAA results, and can be wrong.</li>
+    <li>Be respectful: these are high school students. Don't use anything here to harass a player, coach, official or school.</li>
+    <li>Accounts are personal; please don't share your sign-in. We may close accounts that break these rules.</li>
+    <li>A player or parent can ask to have a player's information removed; we'll do it within 48 hours.</li></ul>
+</div><div class="close"><button type="button" data-legal-x="1" autofocus>Close</button></div></dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -160,6 +210,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { pe
 window.__sb = sb;
 
 async function openSite() {
+  try { localStorage.setItem('i99-seen', '1'); } catch (e) {}
   show('loading');
   try { const { data } = await sb.auth.getSession(); window.__USER = data && data.session ? data.session.user : null; } catch (e) {}
   try {
@@ -192,10 +243,14 @@ sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') show('se
   const { data: { session } } = await sb.auth.getSession();
   if (session && needsPassword) show('setpw');
   else if (session) openSite();
-  else show('signin');
+  else { let seen = false; try { seen = localStorage.getItem('i99-seen') === '1'; } catch (e) {} show(seen ? 'signin' : 'signup'); }
 })();
 
 $('tIn').onclick = () => show('signin');
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (b.dataset.go === 'signup' && $('em').value) $('em3').value = $('em').value; if (b.dataset.go === 'signin' && $('em3').value) $('em').value = $('em3').value; show(b.dataset.go); });
+document.querySelectorAll('[data-legal]').forEach(b => b.onclick = () => { const d = $('legal'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+document.querySelector('[data-legal-x]').onclick = () => { const d = $('legal'); if (d.close) d.close(); else d.removeAttribute('open'); };
+$('legal').addEventListener('click', e => { if (e.target === $('legal')) $('legal').close(); });
 $('tUp').onclick = () => { if ($('em').value) $('em3').value = $('em').value; show('signup'); };
 
 $('fIn').addEventListener('submit', async e => {
