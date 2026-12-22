@@ -33,7 +33,9 @@ html,body{height:100%}
 body{margin:0;font:15px/1.5 var(--body);color:var(--ink);background:var(--bg)}
 .wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .brand{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,#2c3137 0%,var(--band) 62%);color:#eef2f8;padding:52px 56px 36px;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--orange)}
-.brand svg.court{position:absolute;right:-120px;bottom:-140px;width:560px;opacity:.10;pointer-events:none}
+.brand::after{content:"";position:absolute;right:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(244,124,43,.16),rgba(244,124,43,0) 65%);pointer-events:none}
+.brand svg.court{position:absolute;right:40px;bottom:26px;width:210px;opacity:.10;pointer-events:none}
+.brand>*{position:relative;z-index:1}
 .logo{display:flex;align-items:center;gap:14px}
 .mark{width:70px;height:48px;flex:none}
 .word{display:flex;flex-direction:column;line-height:1}
@@ -91,6 +93,7 @@ dialog .close button{border:0;border-radius:8px;background:var(--btn);color:var(
   .slogan{font-size:2.1rem;margin:20px 0 8px}
   .lead{font-size:.98rem;margin:0}
   .feat,.brand .foot{display:none}
+  .brand svg.court{width:190px;right:-30px;bottom:14px;opacity:.07}
   .perks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
   .perks li{font-size:12.5px;color:#dbe2ec;background:rgba(255,255,255,.08);border-radius:999px;padding:5px 10px}
   .panel{padding:20px 14px 36px;justify-content:flex-start}
@@ -101,7 +104,7 @@ dialog .close button{border:0;border-radius:8px;background:var(--btn);color:var(
 <body>
 <div class="wrap">
   <section class="brand">
-    <svg class="court" viewBox="0 0 500 500" fill="none" stroke="#fff" stroke-width="6" aria-hidden="true"><rect x="10" y="10" width="480" height="480"/><circle cx="250" cy="250" r="70"/><line x1="10" y1="250" x2="490" y2="250"/><rect x="170" y="10" width="160" height="150"/><circle cx="250" cy="160" r="60"/><path d="M60 10v60a190 190 0 0 0 380 0V10"/></svg>
+    <svg class="court" viewBox="-6 -4 208 142" aria-hidden="true"><path d="M6.8 5.0L162.5 5.0L161.9 11.0L167.3 14.6L164.0 23.0L167.0 31.0L169.6 35.0L177.4 39.8L179.7 45.0L186.3 53.0L193.7 61.0L194.0 68.2L193.1 73.0L188.7 80.2L181.5 84.6L172.6 87.0L167.5 89.0L166.1 95.0L170.5 102.2L166.1 112.6L163.1 117.0L159.2 120.2L156.6 130.0L152.1 127.0L147.3 120.6L27.3 121.8L25.2 113.8L24.6 103.0L24.3 94.6L22.5 85.0L18.3 73.4L16.6 63.8L10.0 55.0L8.5 45.4L6.2 40.2L2.0 33.8L4.4 27.0L7.1 21.0L3.2 13.0Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
     <div>
       <div class="logo"><svg class="mark" viewBox="-6 -4 208 142" aria-hidden="true"><path d="M6.8 5.0L162.5 5.0L161.9 11.0L167.3 14.6L164.0 23.0L167.0 31.0L169.6 35.0L177.4 39.8L179.7 45.0L186.3 53.0L193.7 61.0L194.0 68.2L193.1 73.0L188.7 80.2L181.5 84.6L172.6 87.0L167.5 89.0L166.1 95.0L170.5 102.2L166.1 112.6L163.1 117.0L159.2 120.2L156.6 130.0L152.1 127.0L147.3 120.6L27.3 121.8L25.2 113.8L24.6 103.0L24.3 94.6L22.5 85.0L18.3 73.4L16.6 63.8L10.0 55.0L8.5 45.4L6.2 40.2L2.0 33.8L4.4 27.0L7.1 21.0L3.2 13.0Z" fill="none" stroke="#F47C2B" stroke-width="11" stroke-linejoin="round"/><circle cx="98" cy="72" r="30" fill="#F47C2B" stroke="#1B1F24" stroke-width="5"/><path d="M98 42V102M68 72H128M78 50C90 60 90 84 78 94M118 50C106 60 106 84 118 94" stroke="#1B1F24" stroke-width="5" fill="none"/></svg><div class="word" aria-label="Iowa 99 Sports"><span class="w1">IOWA</span><span class="w2">99 SPORTS</span></div></div>
       <h1 class="slogan">Every county.<br><span>Every game.</span></h1>
