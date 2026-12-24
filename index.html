@@ -210,8 +210,43 @@ const authInUrl = /access_token=|type=(invite|recovery|signup)|[?&]code=/.test(l
 const needsPassword = /type=(invite|recovery)/.test(location.hash + location.search);
 // A link to a page of the site (like #/team/fort-madison) is kept so it opens after signing in.
 const pageLink = !authInUrl && location.hash.startsWith('#/') ? location.hash : '';
+// Keep the reset link's sign-in for this page, in case another tab signs out while the new password is being typed.
+const linkBits = new URLSearchParams(location.hash.replace(/^#/, ''));
+const linkSession = linkBits.get('access_token') && linkBits.get('refresh_token') ? { access_token: linkBits.get('access_token'), refresh_token: linkBits.get('refresh_token') } : null;
+const linkFailed = linkBits.get('error') || linkBits.get('error_code') || new URLSearchParams(location.search).get('error');
+const LINK_MSG = 'That link has expired or was already used. Enter your email and we will send a new one.';
+const askNewLink = () => { show('reset'); say('mReset', LINK_MSG); };
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
 window.__sb = sb;
+
+/* Saved copies: each site file is kept on the visitor's own device and downloaded again only when a newer one
+   has been uploaded to Supabase. This keeps the free data limit from being used up by repeat visits.
+   If anything here fails, the file is simply downloaded the normal way. */
+(() => {
+  const realFrom = sb.storage.from.bind(sb.storage), BOX = 'i99-files-v1', FRESH_MS = 3 * 60000;
+  let listing = null, listedAt = 0;
+  const files = () => {
+    if (!listing || Date.now() - listedAt > 10 * 60000) { listedAt = Date.now();
+      listing = realFrom(BUCKET).list('', { limit: 100 }).then(({ data, error }) => { if (error || !data || !data.length) throw error || new Error('no list');
+        return Object.fromEntries(data.map(f => [f.name, { v: (f.updated_at || '') + '|' + ((f.metadata && f.metadata.eTag) || ''), size: f.metadata && f.metadata.size, at: Date.parse(f.updated_at) || 0 }])); });
+      listing.catch(() => { listing = null; }); }
+    return listing;
+  };
+  const inFlight = {};
+  const smart = async (name, rest) => {
+    let info = null, box = null; const key = '/saved/' + encodeURIComponent(name);
+    try { info = (await files())[name] || null; if (info && info.v.length > 1 && 'caches' in window) box = await caches.open(BOX); } catch (e) {}
+    if (box) try { const hit = await box.match(key); if (hit && hit.headers.get('x-v') === info.v) return { data: await hit.blob(), error: null }; } catch (e) {}
+    const res = await realFrom(BUCKET).download(name, rest[0], info ? { cache: 'no-cache' } : rest[1]);
+    // Don't keep a file that was replaced in the last few minutes, or whose size is off: it could be the old one still in transit.
+    if (box && !res.error && res.data && res.data.size === info.size && Date.now() - info.at > FRESH_MS)
+      try { await box.put(key, new Response(res.data, { headers: { 'x-v': info.v, 'content-type': res.data.type || 'text/plain' } })); } catch (e) {}
+    return res;
+  };
+  sb.storage.from = bucket => { const api = realFrom(bucket); if (bucket !== BUCKET) return api;
+    api.download = (name, ...rest) => inFlight[name] || (inFlight[name] = smart(name, rest).finally(() => { delete inFlight[name]; }));
+    return api; };
+})();
 
 async function openSite() {
   try { localStorage.setItem('i99-seen', '1'); } catch (e) {}
@@ -245,7 +280,9 @@ sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') show('se
 
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
-  if (session && needsPassword) show('setpw');
+  if (linkFailed) { history.replaceState(null, '', location.pathname); askNewLink(); }
+  else if (session && needsPassword) show('setpw');
+  else if (needsPassword) askNewLink();
   else if (session) openSite();
   else { let seen = false; try { seen = localStorage.getItem('i99-seen') === '1'; } catch (e) {} show(seen ? 'signin' : 'signup'); }
 })();
@@ -297,7 +334,12 @@ $('fReset').addEventListener('submit', async e => {
 $('fSet').addEventListener('submit', async e => {
   e.preventDefault();
   if ($('np1').value !== $('np2').value) return say('mSet', 'The two passwords do not match.');
-  const { error } = await sb.auth.updateUser({ password: $('np1').value });
+  say('mSet', 'Saving…', true);
+  let { error } = await sb.auth.updateUser({ password: $('np1').value });
+  if (error && /session/i.test(error.message)) {
+    if (linkSession) { const again = await sb.auth.setSession(linkSession); if (!again.error) ({ error } = await sb.auth.updateUser({ password: $('np1').value })); }
+    if (error && /session/i.test(error.message)) return askNewLink();
+  }
   if (error) return say('mSet', error.message);
   say('mSet', 'Password saved.', true); openSite();
 });
