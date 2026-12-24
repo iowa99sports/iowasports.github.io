@@ -19,7 +19,8 @@
 const SUPABASE_URL = 'https://gfizzlwyjhubtcajokuy.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_SboL2HvJ4PpYTAQBY4fnWg_DoKpsxeN';
 const BUCKET = 'site-data';                                     // private storage bucket name
-const FILES = ['rosters.json', 'stats.json', 'articles.json', 'players.json'];
+// The site opens as soon as app.html arrives; it asks for its data files itself, only when a page needs them (Dec 23, 2026).
+const FILES = [];
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
